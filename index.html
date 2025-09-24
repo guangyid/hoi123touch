@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description"
+    content="TOUCH: Text-guided Controllable Generation of Free-Form Hand-Object Interactions">
+    <meta name="keywords" content="Human-Object Interaction, 3D Interaction">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TOUCH: Text-guided Controllable Generation of Free-Form Hand-Object Interactions</title>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"> -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <style>
+        /* 样式与之前的示例相同，用于控制表格布局和尺寸 */
+        body { font-family: sans-serif; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: center;
+            vertical-align: middle;
+            padding: 8px;
+        }
+        tr { height: 250px; }
+        .col-text { width: 15%; }
+        .col-model { width: 13%; }
+        .col-image { width: 10%; }
+        model-viewer, img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 使用 contain 保证模型或图片完整显示 */
+        }
+        input[type="text"] {
+            width: 95%;
+            padding: 5px;
+        }
+    </style>
+
+<link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.1/model-viewer.min.js"></script>
+    
+    <style>
+        .overline {
+            text-decoration: overline;
+        }
+        h2 {
+            text-align: center;
+        }
+        p {
+            text-align: justify;
+        }
+        .render_wrapper_small {
+			      position: relative;
+            height: 200px;
+         }
+         .render_wrapper {
+            position: relative;
+            max-height: 400px;
+            height: auto;
+            width: auto;
+        }
+        .render_wrapper_relative {
+            position: relative;
+            max-height: 300px;
+            max-width: 300px;
+            height: auto;
+            width: auto;
+        }
+        .render_wrapper_relative>img {
+          width: 300px;
+          height: 300px;
+        }
+        .render_div {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        #interpolation-image-wrapper-car{
+            text-align: center;
+        }
+        #interpolation-image-wrapper-chair{
+            text-align: center;
+        }
+        .nested-columns {
+            margin-bottom: 0 !important;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <h1 class="title is-1 publication-title">TOUCH: Text-guided Controllable Generation of Free-Form Hand-Object Interactions</h1>
+                <div class="is-size-5 publication-authors">
+                  <span class="author-block">
+                    Authors anonymized
+                  </span>
+                  </span>
+                </div>
+              
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="hero teaser">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <img src="./static/assets/teaser.png" height="200%" />
+                  <p>
+                   We extend HOI generation beyond laboratory <span style="color: rgb(224.4,209.1,91.8);">“grasp”</span> settings(left) 
+                   toward broader <span style="color: rgb(255, 0, 0);">daily HOI</span> modalities(right), 
+                   enabling the modeling of more human-like interactions. Our dataset <b>WildO2</b>, built from Internet videos, covers more contacts, 
+                   more objects, and more actions, and is enriched with descriptive synthetic captions (DSCs) 
+                   to support fine-grained semantic controllable HOI generation with our method, <b>TOUCH</b>.
+                  </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero is-light is-small">
+        <div class="hero-body">
+            <div class="container">
+                <div id="results-carousel" class="carousel results-carousel">
+                    <div class="outer-div">
+                        <div class="item item-steve render_wrapper_relative">
+                          <img src="./static/images/R_skateboard1.png" srcset="./static/images/R_skateboard1.png 1000w, ./static/images/R_skateboard1.png 2000w" sizes="(width: 300px) 300px, 1000px" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center;">Interaction elements inferred by LEMON. Including human <span style="color: rgb(224.4,209.1,91.8);">contact</span>, object <span style="color: rgb(255, 0, 0);">affordance</span>, and two views of human-object spatial relation, the <span style="color: rgb(191.0,188.0,176.0);">translucent sphere</span> is the object proxy.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">          <!--/ Abstract. -->
+        <div class="container is-max-desktop">
+          <!-- Abstract. -->
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Abstract</h2>
+              <div class="content has-text-justified">
+                <p>
+                Hand-object interaction (HOI) is fundamental for humans to express intent. Existing HOI generation research is predominantly confined to fixed grasping patterns, 
+                where control is tied to physical priors such as force closure or generic intent instructions, even when expressed through elaborate language. 
+                Such an overly general conditioning imposes a strong inductive bias for stable grasps, thus failing to capture the diversity of daily HOI. 
+                To address these limitations, we introduce the <b>free-form HOI generation</b>, which aims to generate controllable, diverse, and physically plausible HOI 
+                conditioned on fine-grained intent, extending HOI from grasping to free-form interactions, like pushing, poking, and rotating. 
+                To support this task, we construct <b>WildO2</b>, an in-the-wild diverse diverse 3D HOI dataset, which includes diverse HOI derived from internet videos. 
+                Specifically, it contains 4.4k unique interactions across 92 intents and 403 object categories, each with detailed semantic annotations. 
+                Building on this dataset, we propose <b>TOUCH</b>, a three-stage framework centered on a multi-level diffusion model 
+                that facilitates fine-grained semantic control to generate versatile hand poses beyond grasping priors. 
+                This process leverages explicit contact modeling for conditioning and is subsequently refined with contact consistency and physical constraints to ensure realism. 
+                Comprehensive experiments demonstrate our method's ability to generate controllable, diverse, and physically plausible hand interactions representative of daily activities. 
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="section">        
+        <div class="container is-max-desktop">
+
+            <div class="container is-max-desktop"> <!--/ Dataset  Analysis. -->
+                <div class="hero-body">
+                    <h2 class="title is-4">WildO2 Dataset Pipeline</h2>
+                    <img src="./static/assets/dst_pipline.png" height="150%" />
+                      <p>
+                The proposed data generation pipeline for WildO2. The process begins with O2HOI(Object-only to Hand-Object Interaction) frame pair extraction from in-the-wild videos, 
+                followed by a three-stage pipeline for 3D reconstruction, camera alignment, and hand-object refinement to produce high-fidelity interaction data.
+                      </p>
+                </div>
+            </div>
+
+
+            <div class="container is-max-desktop"> <!--/ Dataset  Pipeline. -->
+                <div class="hero-body">
+                    <h2 class="title is-4">WildO2 Dataset Analysis</h2>
+                    <img src="./static/assets/dst_analysis.png" height="150%" />
+                      <p>
+                        Dataset Analysis. (a) Breakdown of WildO2 reconstruction outcomes.
+                        (b) An illustration of the interplay between the most frequent object categories, interaction types, and hand contact regions. 
+                        Object and action definitions are adapted and refined from Something-Something V2. Contact regions are derived based on our dataset analysis. 
+                        (c): Specific segmentation of the 17 hand parts and their contact frequency distribution in the dataset, along with a contact heatmap of the entire hand.                      </p>
+                </div>
+            </div>
+
+            <div class="container is-max-desktop"> <!--/ Method Overview. -->
+                <div class="hero-body">
+                    <h2 class="title is-4">Method Overview</h2>
+                    <img src="./static/assets/method_pipline.png" height="150%" />
+                      <p>
+                  Overview of our three-stage framework TOUCH for generating hand-object interactions from multi-level text prompts and object meshes. 
+                  CIM stands for the Condition Injection Module.                      
+                      </p>
+                </div>
+            </div>
+
+
+            <div class="container is-max-desktop"> <!--/ Experiment Results. -->
+                <div class="hero-body">
+                    <h2 class="title is-4">Experiment Results</h2>
+                    <img src="./static/assets/main_results.png" height="150%" />
+                      <p>
+                        Comparisons of different methods (one is the object-conditioned HOI generation method ContactGen, and the other is the text-conditioned HOI generation method Text2HOI) on samples from the WildO2 test set. 
+                        Each sample consists of SSCs and an object mesh as input, with the output being an interactive hand pose.
+                        The last row shows the original authentic 2D HOI frame from internet videos.
+                      </p>
+                    <img src="./static/assets/behave_unseen.png" height="150%" />
+
+                    <!-- <img src="./static/images/multi_obj.png" height="100%" /> -->
+                      <p style="text-align: center">
+                        <b>Multiple Objects.</b> LEMON could anticipate distinct results according to the interacting object.
+                      </p>
+                </div>
+            </div>
+<!-- 
+            <div class="container is-max-desktop">
+                <div class="row align-items-center">
+                    <div class="col-md-6 padding-0 canvas-row">
+                        <h4>Room - Siren</h4>
+                        <model-viewer
+                                alt="1111"
+                                src="static/obj/text2hoi/124674_0013.glb"
+                                style="width: 100%; height:300px; background-color: #ffffff"
+                                exposure=".8"
+                                camera-orbit="0deg 75deg 105%"
+                                auto-rotate
+                                camera-controls>
+                        </model-viewer>
+                    </div>
+                </div>
+            </div> -->
+
+
+            <div class="container is-max-desktop"> <!--/ Method Overview. -->
+                <div class="hero-body">
+                  <h2>模型展示表格</h2>
+                  <table>
+                      <!-- 表格内容将由JavaScript动态生成，包括表头 -->
+                      <tbody id="model-table-body">
+                      </tbody>
+                  </table>
+                </div>
+            </div>
+
+            <script>
+/**
+ * 动态填充模型展示表格（行列互换版本）- 修复旋转元素布局问题
+ * @param {string} tableBodyId - 表格tbody元素的ID
+ * @param {Array<string>} fileNames - 文件名数组，每个文件名对应一列
+ * @param {string} basePath - 所有文件的公共基础路径
+ * @param {Array<string>} folderNames - 固定的文件夹名数组
+ * @param {Array<string>} descriptions - 描述文本数组，与fileNames一一对应
+ * @param {Array<string>} cameraPositions - 相机位置数组，与fileNames一一对应
+ * @param {Array<number>} rowHeights - 每一行的高度数组
+ * @param {Array<number>} colWidths - 每一列的宽度数组
+ */
+function populateModelTable(tableBodyId, fileNames, basePath, folderNames, descriptions, cameraPositions, rowHeights, colWidths) {
+    const tableBody = document.getElementById(tableBodyId);
+    if (!tableBody) {
+        console.error("找不到ID为 " + tableBodyId + " 的元素");
+        return;
+    }
+    tableBody.innerHTML = '';
+
+    // --- 样式定义 ---
+    // 外层 <td> 的样式：负责布局和背景色
+    const headerCellStyle = `
+        background-color: #f9f9f9;
+        width: ${colWidths[0]}px; /* 控制第一列的宽度 */
+        vertical-align: middle;
+        text-align: center;
+        padding: 0; /* 清除内边距，交由内部div控制 */
+    `;
+    // 内层 <div> 的样式：负责旋转文字
+    const rotatedTextStyle = `
+        transform: rotate(-90deg);
+        white-space: nowrap; /* 防止文字换行 */
+        font-weight: bold;
+    `;
+
+    // --- 创建描述文本行 ---
+    const descRow = document.createElement('tr');
+    descRow.style.height = `${rowHeights[0]}px`; 
+    const descHeaderCell = document.createElement('td');
+    descHeaderCell.style.cssText = headerCellStyle;
+    
+    const descTextWrapper = document.createElement('div');
+    descTextWrapper.textContent = rowLabels[0];
+    // descTextWrapper.style.cssText = rotatedTextStyle + '; color: #ff0000;'; // 添加颜色
+
+    descTextWrapper.style.cssText = rotatedTextStyle;
+
+    descHeaderCell.appendChild(descTextWrapper);
+    descRow.appendChild(descHeaderCell);
+
+    fileNames.forEach((fileName, colIndex) => {
+        const td = document.createElement('td');
+        const textDiv = document.createElement('div');
+        textDiv.innerHTML = descriptions[colIndex] || fileName;
+        textDiv.style.cssText = 'font-size: 12px; padding: 8px; text-align: left; line-height: 1.4;';
+        td.appendChild(textDiv);
+        descRow.appendChild(td);
+    });
+    tableBody.appendChild(descRow);
+
+    // --- 创建模型行 ---
+    folderNames.slice(1, -1).forEach((folderName, rowIndex) => {
+        const tr = document.createElement('tr');
+        tr.style.height = `${rowHeights[rowIndex]}px`;
+
+        const rowHeaderCell = document.createElement('td');
+        rowHeaderCell.style.cssText = headerCellStyle;
+
+        const rowTextWrapper = document.createElement('div');
+        rowTextWrapper.textContent = rowLabels[rowIndex + 1]; // +1 因为第0个已经用于描述行
+        rowTextWrapper.style.cssText = rotatedTextStyle + '; color: #0066cc;'; // 添加颜色
+        
+        // rowTextWrapper.style.cssText = rotatedTextStyle;
+
+        rowHeaderCell.appendChild(rowTextWrapper);
+        tr.appendChild(rowHeaderCell);
+
+        // 在创建模型行的循环内部 (folderNames.slice(1, -1).forEach)
+        fileNames.forEach((fileName, colIndex) => {
+            const tdModel = document.createElement('td');
+            
+            // 关键改动：为父元素<td>设置明确的高度
+            // 我们从外层循环获取行高 (rowHeights[rowIndex])
+            const currentHeight = rowHeights[rowIndex]; // 假设rowIndex来自外层循环
+            tdModel.style.cssText = `
+                padding: 0; 
+                margin: 0; 
+                height: ${currentHeight}px; 
+                width: ${colWidths[colIndex + 1]}px;
+            `;
+
+            const modelViewer = document.createElement('model-viewer');
+            modelViewer.src = `${basePath}/${folderName}/${fileName}.glb`;
+            modelViewer.alt = `${folderName} ${fileName}`;
+            modelViewer.setAttribute('camera-controls', '');
+            modelViewer.setAttribute('auto-rotate', '');
+            modelViewer.setAttribute('exposure', '.8');
+            const cameraOrbit = cameraPositions[colIndex] || '0deg 75deg 105%';
+            modelViewer.setAttribute('camera-orbit', cameraOrbit);
+
+            // 现在<td>有了明确的高度，这里的100%就可以正常工作了
+            modelViewer.style.cssText = `width: 100%; height: 100%; background-color: #ffffff; display: block;`;
+            
+            tdModel.appendChild(modelViewer);
+            tr.appendChild(tdModel);
+        });
+
+
+        tableBody.appendChild(tr);
+    });
+
+    // --- 创建图片行 ---
+    const imageRow = document.createElement('tr');
+    imageRow.style.height = `${rowHeights[rowHeights.length - 1] + 100}px`;
+
+    const imageHeaderCell = document.createElement('td');
+    imageHeaderCell.style.cssText = headerCellStyle;
+    
+    const imageTextWrapper = document.createElement('div');
+    imageTextWrapper.textContent = 'I_hoi';
+    imageTextWrapper.textContent = rowLabels[rowLabels.length - 1];
+    imageTextWrapper.style.cssText = rotatedTextStyle //+ '; color: #009900;'; // 添加颜色
+    imageHeaderCell.appendChild(imageTextWrapper);
+    imageRow.appendChild(imageHeaderCell);
+
+    fileNames.forEach((fileName, colIndex) => {
+        const tdImage = document.createElement('td');
+        tdImage.style.cssText = 'padding: 0; margin: 0; width: 150px; height: 100px;';
+        const img = document.createElement('img');
+        const lastFolderName = folderNames[folderNames.length - 1];
+        img.src = `${basePath}/${lastFolderName}/${fileName}.jpg`;
+        img.alt = `I_hoi: ${fileName}`;
+        img.style.cssText = 'width: 100%; height: 100%; object-fit: cover; display: block;';
+        tdImage.appendChild(img);
+        imageRow.appendChild(tdImage);
+    });
+    tableBody.appendChild(imageRow);
+}
+
+              // --- 使用方法 ---
+              // 在 const folderNames = [...]; 之后添加：
+              const rowLabels = ['SSCs', 'Obj', 'Ours', 'ContactGen', 'Text2HOI', 'GT', 'I_hoi'];
+              // 文件名数组 - 每个元素对应表格中的一列
+              const names = ['2173_0011', '124674_0013', '32331_0018'];
+              
+              // 公共基础路径
+              const basePath = 'static/obj'; 
+              
+              // 固定的文件夹名数组
+              const folderNames = ['text', 'obj', 'our', 'contactgen', 'text2hoi', 'gt', 'imgs'];
+              
+              // 描述文本数组 - 与names一一对应，支持HTML标签
+              const descriptions = [
+              'Open <span style="color: red;">[tap]</span>. Apply <span style="color: blue;">[thumb, index, middle, ring pad and palm]</span> to rotate the <span style="color: green;">[handle]</span> of [tap].',
+              'Push <span style="color: red;">[knife]</span>. Apply <span style="color: blue;">[index pad]</span> to exert gentle force on the <span style="color: green;">[handle]</span> of [knife] to slightly move it.',
+              'Lift up <span style="color: red;">[bottle]</span>, Apply <span style="color: blue;">[thumb, index, middle, ring and pinky pad]</span> to grip the <span style="color: green;">[cap]</span> of [bottle] firmly, ensuring a secure hold while lifting one end.'
+              ];
+              
+              // 相机位置数组 - 与names一一对应（现在对应列）
+              const cameraPositions = [
+              '90deg 60deg 120%',  // 第一列的相机位置
+              '40deg 125deg 125%',   // 第二列的相机位置
+              '-30deg 45deg 130%'  // 第三列的相机位置
+              ];
+
+              // 行高数组
+              const rowHeights = [150, 150, 150, 100, 100, 100, 100]; // 每行高度
+
+              // 列宽数组
+              const colWidths = [50, 50, 50, 50]; // 每列宽度
+
+              window.addEventListener('DOMContentLoaded', (event) => {
+              populateModelTable('model-table-body', names, basePath, folderNames, descriptions, cameraPositions, rowHeights, colWidths);
+              });
+            </script>
+
+</section>
+
+<footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a <a rel="license"
+                                                  href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+            <p>
+              Source code mainly borrowed from <a href="https://keunhong.com/">Keunhong Park</a>'s <a
+                                  href="https://nerfies.github.io/">Nerfies website</a>. Please remember to remove the analytics code included in the header of the website which
+              you do not want on your website. 
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
