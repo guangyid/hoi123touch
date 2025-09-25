@@ -154,110 +154,11 @@
         </div>
     </section>
 
-    <section class="section">          <!--/ Abstract. -->
-        <div class="container is-max-desktop">
-          <!-- Abstract. -->
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Abstract</h2>
-              <div class="content has-text-justified">
-                <p>
-                Hand-object interaction (HOI) is fundamental for humans to express intent. Existing HOI generation research is predominantly confined to fixed grasping patterns, 
-                where control is tied to physical priors such as force closure or generic intent instructions, even when expressed through elaborate language. 
-                Such an overly general conditioning imposes a strong inductive bias for stable grasps, thus failing to capture the diversity of daily HOI. 
-                To address these limitations, we introduce the <b>free-form HOI generation</b>, which aims to generate controllable, diverse, and physically plausible HOI 
-                conditioned on fine-grained intent, extending HOI from grasping to free-form interactions, like pushing, poking, and rotating. 
-                To support this task, we construct <b>WildO2</b>, an in-the-wild diverse diverse 3D HOI dataset, which includes diverse HOI derived from internet videos. 
-                Specifically, it contains 4.4k unique interactions across 92 intents and 403 object categories, each with detailed semantic annotations. 
-                Building on this dataset, we propose <b>TOUCH</b>, a three-stage framework centered on a multi-level diffusion model 
-                that facilitates fine-grained semantic control to generate versatile hand poses beyond grasping priors. 
-                This process leverages explicit contact modeling for conditioning and is subsequently refined with contact consistency and physical constraints to ensure realism. 
-                Comprehensive experiments demonstrate our method's ability to generate controllable, diverse, and physically plausible hand interactions representative of daily activities. 
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-
-    <section class="section">        
-        <div class="container is-max-desktop">
-
-            <div class="container is-max-desktop"> <!--/ Dataset  Analysis. -->
-                <div class="hero-body">
-                    <h2 class="title is-4">WildO2 Dataset Pipeline</h2>
-                    <img src="./static/assets/dst_pipline.png" height="150%" />
-                      <p>
-                The proposed data generation pipeline for WildO2. The process begins with O2HOI(Object-only to Hand-Object Interaction) frame pair extraction from in-the-wild videos, 
-                followed by a three-stage pipeline for 3D reconstruction, camera alignment, and hand-object refinement to produce high-fidelity interaction data.
-                      </p>
-                </div>
-            </div>
-
-
-            <div class="container is-max-desktop"> <!--/ Dataset  Pipeline. -->
-                <div class="hero-body">
-                    <h2 class="title is-4">WildO2 Dataset Analysis</h2>
-                    <img src="./static/assets/dst_analysis.png" height="150%" />
-                      <p>
-                        Dataset Analysis. (a) Breakdown of WildO2 reconstruction outcomes.
-                        (b) An illustration of the interplay between the most frequent object categories, interaction types, and hand contact regions. 
-                        Object and action definitions are adapted and refined from Something-Something V2. Contact regions are derived based on our dataset analysis. 
-                        (c): Specific segmentation of the 17 hand parts and their contact frequency distribution in the dataset, along with a contact heatmap of the entire hand.                      </p>
-                </div>
-            </div>
-
+    <section class="hero is-light is-small">
+        <div class="hero-body">
             <div class="container is-max-desktop"> <!--/ Method Overview. -->
                 <div class="hero-body">
-                    <h2 class="title is-4">Method Overview</h2>
-                    <img src="./static/assets/method_pipline.png" height="150%" />
-                      <p>
-                  Overview of our three-stage framework TOUCH for generating hand-object interactions from multi-level text prompts and object meshes. 
-                  CIM stands for the Condition Injection Module.                      
-                      </p>
-                </div>
-            </div>
-
-
-            <div class="container is-max-desktop"> <!--/ Experiment Results. -->
-                <div class="hero-body">
-                    <h2 class="title is-4">Experiment Results</h2>
-                    <img src="./static/assets/main_results.png" height="150%" />
-                      <p>
-                        Comparisons of different methods (one is the object-conditioned HOI generation method ContactGen, and the other is the text-conditioned HOI generation method Text2HOI) on samples from the WildO2 test set. 
-                        Each sample consists of SSCs and an object mesh as input, with the output being an interactive hand pose.
-                        The last row shows the original authentic 2D HOI frame from internet videos.
-                      </p>
-                    <img src="./static/assets/behave_unseen.png" height="150%" />
-
-                    <!-- <img src="./static/images/multi_obj.png" height="100%" /> -->
-                      <p style="text-align: center">
-                        <b>Multiple Objects.</b> LEMON could anticipate distinct results according to the interacting object.
-                      </p>
-                </div>
-            </div>
-<!-- 
-            <div class="container is-max-desktop">
-                <div class="row align-items-center">
-                    <div class="col-md-6 padding-0 canvas-row">
-                        <h4>Room - Siren</h4>
-                        <model-viewer
-                                alt="1111"
-                                src="static/obj/text2hoi/124674_0013.glb"
-                                style="width: 100%; height:300px; background-color: #ffffff"
-                                exposure=".8"
-                                camera-orbit="0deg 75deg 105%"
-                                auto-rotate
-                                camera-controls>
-                        </model-viewer>
-                    </div>
-                </div>
-            </div> -->
-
-
-            <div class="container is-max-desktop"> <!--/ Method Overview. -->
-                <div class="hero-body">
-                  <h2 class="title is-4">Qualitative Results</h2>
+                  <h2 class="title is-4">Comparison Experiment Results</h2>
                   <table>
                       <!-- 表格内容将由JavaScript动态生成，包括表头 -->
                       <tbody id="model-table-body">
@@ -445,7 +346,8 @@
               });
             </script>
 
-</section>
+        </div>
+    </section>
 
 <footer class="footer">
     <div class="container">
