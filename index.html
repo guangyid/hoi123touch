@@ -113,71 +113,11 @@
               <div class="column has-text-centered">
                 <h1 class="title is-1 publication-title">TOUCH: <span style="color: rgb(255, 0, 0);">T</span>ext-g<span style="color: rgb(255, 0, 0);">U</span>ided <span style="color: rgb(255, 0, 0);">C</span>ontrollable Generation of Free-Form <span style="color: rgb(255, 0, 0);">H</span>and-<span style="color: rgb(255, 0, 0);">O</span>bject Interactions</h1>
                 <div class="is-size-5 publication-authors">
-                  <!-- <span class="author-block">
+                  <span class="author-block">
                     Authors anonymized
-                  </span>                   -->
-                  <span class="author-block">
-                    <a href="https://guangyid.github.io/hoi123touch">Guangyi Han</a><sup>1</sup>,
-                  </span>
-                  <span class="author-block">
-                    <a href="https://tiaotiao11-22.github.io/wzhai/">Wei Zhai</a><sup>1</sup>,
-                  </span>
-                  <span class="author-block">
-                    <a href="https://yyvhang.github.io">Yuhang Yang</a><sup>1</sup>,
-                  </span>
-                  <span class="author-block">
-                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=K7rTHNcAAAAJ">Yang Cao</a><sup>1</sup>,
-                  </span>
-                  <span class="author-block">
-                    <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=gDnBC1gAAAAJ">Zheng-Jun Zha</a><sup>1</sup>,
-                  </span>
+                  </span>                  
                 </div>
-                <div class="is-size-5 publication-authors">
-                  <span class="author-block"><sup>1</sup>University of Science and Technology of China</span>
-                </div>    
                 <div class="column has-text-centered">
-                  <div class="publication-links">
-                    <!-- PDF Link. -->
-                    <span class="link-block">
-                      <a href="https://arxiv.org/abs/2510.14874"
-                         class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                            <i class="ai ai-arxiv"></i>
-                        </span>
-                        <span>arXiv</span>
-                      </a>
-                    </span>
-                    <!-- Video Link. -->
-                    <!-- <span class="link-block">
-                      <a href=""
-                         class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                            <i class="fab fa-youtube"></i>
-                        </span>
-                        <span>Video</span>
-                      </a>
-                    </span> -->
-                    <!-- Code Link. -->
-                    <span class="link-block">
-                      <a href="https://guangyid.github.io/hoi123touch/"
-                         class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                            <i class="fab fa-github"></i>
-                        </span>
-                        <span>Code</span>
-                        </a>
-                    </span>
-                    <!-- Dataset Link. -->
-                    <span class="link-block">
-                      <a href="https://guangyid.github.io/hoi123touch/"
-                         class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                            <i class="far fa-images"></i>
-                        </span>
-                        <span>Data</span>
-                        </a>
-                  </div>
-      
                 </div>            
               </div>
             </div>
@@ -188,13 +128,9 @@
     <section class="hero teaser">
         <div class="container is-max-desktop">
             <div class="hero-body">
-                <img src="./static/assets/teaser.png" height="200%" />
+                <!-- <img src="./static/assets/teaser.png" height="200%" /> -->
                   <p>
-                   <b>Overview of our work</b>. We extend HOI generation beyond laboratory <span style="color: rgb(224.4,209.1,91.8);">“grasp”</span> settings(left) 
-                   toward broader <span style="color: rgb(255, 0, 0);">daily HOI</span> modalities(right), 
-                   enabling the modeling of more human-like interactions. Our dataset <b>WildO2</b>, built from Internet videos, covers more contacts, 
-                   more objects, and more actions, and is enriched with descriptive synthetic captions (DSCs) 
-                   to support fine-grained semantic controllable HOI generation with our method, <b>TOUCH</b>.
+                   <b>Overview of our work</b>.
                   </p>
             </div>
         </div>
@@ -212,12 +148,6 @@
               <!-- 图片将通过JavaScript动态生成 -->
                 <div id="gallery-carousel1" class="carousel results-carousel" data-slides-to-show="2" ></div>
                 <div class="has-text-centered" style="font-size: 1.1em; margin-top: 0.5em;">More Contacts</div>
-
-                <div id="gallery-carousel2" class="carousel results-carousel" data-slides-to-show="2" > </div>
-                <div class="has-text-centered" style="font-size: 1.1em; margin-top: 0.5em;">More Objects</div>
-
-                <div id="gallery-carousel3" class="carousel results-carousel" data-slides-to-show="2" > </div>
-                <div class="has-text-centered" style="font-size: 1.1em; margin-top: 0.5em;">More Actions</div>                
             </div>
         </div>
     </section>
@@ -231,17 +161,6 @@
               <h2 class="title is-3">Abstract</h2>
               <div class="content has-text-justified">
                 <p>
-                Hand-object interaction (HOI) is fundamental for humans to express intent. Existing HOI generation research is predominantly confined to fixed grasping patterns, 
-                where control is tied to physical priors such as force closure or generic intent instructions, even when expressed through elaborate language. 
-                Such an overly general conditioning imposes a strong inductive bias for stable grasps, thus failing to capture the diversity of daily HOI. 
-                To address these limitations, we introduce the <b>free-form HOI generation</b>, which aims to generate controllable, diverse, and physically plausible HOI 
-                conditioned on fine-grained intent, extending HOI from grasping to free-form interactions, like pushing, poking, and rotating. 
-                To support this task, we construct <b>WildO2</b>, an in-the-wild diverse diverse 3D HOI dataset, which includes diverse HOI derived from internet videos. 
-                Specifically, it contains 4.4k unique interactions across 92 intents and 610 object categories, each with detailed semantic annotations. 
-                Building on this dataset, we propose <b>TOUCH</b>, a three-stage framework centered on a multi-level diffusion model 
-                that facilitates fine-grained semantic control to generate versatile hand poses beyond grasping priors. 
-                This process leverages explicit contact modeling for conditioning and is subsequently refined with contact consistency and physical constraints to ensure realism. 
-                Comprehensive experiments demonstrate our method's ability to generate controllable, diverse, and physically plausible hand interactions representative of daily activities. 
                 </p>
               </div>
             </div>
@@ -260,44 +179,10 @@
                 </p>
           </div>
       </div>      
-      <div class="container is-max-desktop"> 
-        <div class="container is-max-desktop"> <!--/ WildO2 Generation Pipeline & Analysis -->
-            <div class="hero-body">
-                <h2 class="title is-4">Dataset Generation Pipeline & Analysis</h2>
-                <img src="./static/assets/dst_pipline.png" height="150%" />
-                <p>
-                  <b>The proposed data generation pipeline for WildO2</b>. The process begins with O2HOI(Object-only to Hand-Object Interaction) frame pair extraction from in-the-wild videos, 
-                  followed by a three-stage pipeline for 3D reconstruction, camera alignment, and hand-object refinement to produce high-fidelity interaction data.
-                </p>
-                <img src="./static/assets/dst_analysis.png" height="150%" />
-                <p>
-                  <b>Dataset Analysis</b>. (a) Breakdown of WildO2 reconstruction outcomes.
-                  (b) An illustration of the interplay between the most frequent object categories, interaction types, and hand contact regions. 
-                  Object and action definitions are adapted and refined from Something-Something V2. Contact regions are derived based on our dataset analysis. 
-                  (c) Specific segmentation of the 17 hand parts and their contact frequency distribution in the dataset, along with a contact heatmap of the entire hand.                      </p>
-                </p>
-            </div>
-        </div>
-        <div class="container is-max-desktop"> <!--/ More WildO2 Samples. -->
-            <div class="hero-body">
-                <div class="container">
-                    <h2 class="title is-4">More WildO2 Samples</h2>
-                    <div class="has-text-centered" style="font-size: 1.1em; margin-bottom: 0.5em;">
-                        This section presents a small subset of WildO2 to demonstrate the diversity of the dataset and the free-form nature of hand poses.
-                        For each sample, the left image shows the hand-object interaction frame (I<sub>hoi</sub>) from Internet videos.
-                        The right image displays our reconstruction of I<sub>hoi</sub>, which serves as the ground truth for WildO2.
-                    </div>
 
-                    <div id="gallery-carousel4" class="carousel results-carousel" data-slides-to-show="3" >
-                        <!-- 图片将通过JavaScript动态生成 -->
-                    </div>
-                    <!-- <div class="has-text-centered" style="font-size: 1.1em; margin-top: 0.5em;">More Contacts</div> -->
-                </div>
-            </div>
-        </div>
         <div class="container is-max-desktop">  <!--Experiment Result -->
             <div class="hero-body">
-              <h2 class="title has-text-centered">Experiment Results</h2>
+              <h2 id="Experiment-Results" class="title has-text-centered">Experiment Results</h2>
               <div class="has-text-centered" style="font-size: 1.1em; margin-bottom: 0.5em;">
                   <table> <!-- 表格内容将由JavaScript动态生成，包括表头 -->
                       <tbody id="model-table-body"> </tbody>
@@ -549,77 +434,24 @@
           }
 
         // 示例：contact 文件夹
-        createImageGallery([
-            "18321_0003.png",
-            "66190_0019.png",
-            "109489_0030.png",
-            "145834_0015.png",
-            "162799_0014.png",
-            '167131_0036.png',
-            '177587_0012.png',
-            '183618_0013.png',
-            '196842_0020.png',
-            '204432_0029.png'
-        ], "./static/more_imgs/contact/", "gallery-carousel1");
+        // createImageGallery([
+        //     "18321_0003.png",
+        //     "66190_0019.png",
+        //     "109489_0030.png",
+        //     "145834_0015.png",
+        //     "162799_0014.png",
+        //     '167131_0036.png',
+        //     '177587_0012.png',
+        //     '183618_0013.png',
+        //     '196842_0020.png',
+        //     '204432_0029.png'
+        // ], "./static/more_imgs/contact/", "gallery-carousel1");
 
-        createImageGallery([
-            "105827_0011.png", "129994_0012.png", "135166_0008.png", "178132_0016.png", "188872_0009.png", 
-            "18943_0017.png", "193262_0010.png","29214_0007.png","38114_0030.png", "88813_0037.png"
-        ], "./static/more_imgs/obj/", "gallery-carousel2",);
-
-        createImageGallery(['110994_0022.png', '115296_0032.png', '123701_0010.png', '133510_0024.png', '134263_0014.png', 
-        '153609_0024.png', '156933_0033.png', '162134_0006.png', '164370_0004.png', '170470_0030.png', '173781_0022.png', 
-        '178064_0009.png', '182945_0001.png', '185711_0008.png', '186236_0032.png', '189202_0019.png', '191694_0036.png', 
-        '194234_0015.png', '194590_0025.png', '195399_0017.png', '198523_0020.png', '202767_0020.png', '203904_0056.png', 
-        '27224_0021.png', '31434_0009.png', '36642_0013.png', '46292_0001.png', '50440_0014.png', '57578_0033.png', '58140_0018.png', '84060_0025.png'],
-        "./static/more_imgs/action/", "gallery-carousel3");
-
-        createImageGallery(['10100_0019.png', '104897_0021.png', '105593_0019.png', '115577_0024.png', '124985_0014.png', '126522_0029.png', '132815_0020.png', '145576_0026.png', '145635_0016.png', '146597_0027.png', '15940_0021.png', '16673_0011.png', '18739_0011.png', '19127_0027.png', '22750_0034.png', '23538_0015.png', '25463_0032.png', '26206_0012.png', '32697_0022.png', '33145_0022.png', '34486_0008.png', '4006_0035.png', '41268_0024.png', '41313_0013.png', '41603_0026.png', '43213_0010.png', '44_0018.png', '47769_0001.png', '48914_0008.png', '49738_0028.png', '49_0031.png', '50220_0010.png', '50384_0011.png', '59694_0002.png', '61147_0025.png', '62141_0015.png', '63796_0016.png', '75731_0023.png', '76185_0017.png', '80_0023.png', '83667_0004.png', '85893_0013.png', '86241_0006.png', '9375_0021.png', '9449_0012.png', '951_0008.png', '96950_0020.png', '98164_0019.png', '99484_0018.png', '99574_0027.png']
-        ,"./static/more_imgs/sub_dataset/", "gallery-carousel4");
         </script>
 
 
-    <section class="section" id="BibTeX">
-        <div class="container is-max-desktop content">
-          <h2 class="title">BibTeX</h2>
-          <pre><code>
-            @misc{han2025touchtextguidedcontrollablegeneration,
-                      title={TOUCH: Text-guided Controllable Generation of Free-Form Hand-Object Interactions}, 
-                      author={Guangyi Han and Wei Zhai and Yuhang Yang and Yang Cao and Zheng-Jun Zha},
-                      year={2025},
-                      eprint={2510.14874},
-                      archivePrefix={arXiv},
-                      primaryClass={cs.CV},
-                      url={https://arxiv.org/abs/2510.14874}, 
-                }
-          </code></pre>
-        </div>
-    </section>
 
 </body>
 
-<footer class="footer">
-    <div class="container">
-      <div class="content has-text-centered">
-        <a class="icon-link"
-            href="https://arxiv.org/pdf/2510.14874.pdf">
-          <i class="fas fa-file-pdf"></i>
-        </a>
-        <a class="icon-link" href="https://guangyid.github.io/hoi123touch/" class="external-link" disabled>
-          <i class="fab fa-github"></i>
-        </a>
-      </div>
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-              Commons Attribution-ShareAlike 4.0 International License</a>.
-              Source code mainly borrowed from <a href="https://keunhong.com/">Keunhong Park</a>'s <a href="https://nerfies.github.io/">Nerfies website</a>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
+
 </html>
