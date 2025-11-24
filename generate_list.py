@@ -1,8 +1,8 @@
 import os
 import json
 
-IMAGE_FOLDER = 'static/more_imgs'
-OUTPUT_FILE = 'static/image_list.json' # 让JS可以方便地访问到
+IMAGE_FOLDER = 'static\\more_imgs\\deformable_obj'
+OUTPUT_FILE = 'static\\image_list.json' # 让JS可以方便地访问到
 
 def create_image_list():
     """扫描文件夹并创建一个JSON文件"""
